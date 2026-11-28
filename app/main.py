@@ -10,6 +10,7 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field, field_validator
 
 from .generation import model_answer
+from .embeddings import CachedEmbedder
 from .retrieval import retrieve
 from .store import DocumentStore
 
@@ -58,11 +59,11 @@ def create_app(db_path: str | None = None, seed: bool = True, embedder=None) -> 
             if not model_name:
                 raise RuntimeError('Set RAG_EMBEDDING_MODEL to a local path or a supported SentenceTransformers model.')
             model = SentenceTransformer(model_name)
-            application.state.embedder = lambda texts: model.encode(texts, normalize_embeddings=True).tolist()
+            application.state.embedder = CachedEmbedder(lambda texts: model.encode(texts, normalize_embeddings=True).tolist())
         yield
 
-    app = FastAPI(title='Grounded RAG Lab', version='0.1.0', lifespan=lifespan, description='Document retrieval with source citations, version-aware updates and an optional LLM. Fictional example data is included.')
-    app.state.embedder = embedder
+    app = FastAPI(title='Grounded RAG Lab', version='0.2.0', lifespan=lifespan, description='Document retrieval with source citations, version-aware updates and an optional LLM. Fictional example data is included.')
+    app.state.embedder = CachedEmbedder(embedder) if embedder else None
 
     def authorize_write(authorization: Annotated[str | None, Header()] = None):
         expected = os.getenv('RAG_WRITE_TOKEN', '')

@@ -5,11 +5,14 @@ from math import log, sqrt
 import re
 from typing import Callable
 
-STOP_WORDS = set("a an the is are was were do does how what when which where why who i you it to of in for on and or with from can be before after your my that this needed happens have has please tell me about".split())
+STOP_WORDS = set("a an the is are was were do does how what when which where why who i you it to of in for on and or with from can be before after your my that this needed happens have has please tell me about should must could would".split())
 
 
 def tokens(text: str) -> list[str]:
-    return [word for word in re.findall(r"[a-z0-9]+", text.lower()) if word not in STOP_WORDS]
+    words = [word for word in re.findall(r"[a-z0-9]+", text.lower()) if word not in STOP_WORDS]
+    # Minimal plural normalization shared by documents and questions. This is
+    # deliberately not a full lemmatizer; synonyms/verb inflections can miss.
+    return [word[:-1] if len(word) > 4 and word.endswith('s') and not word.endswith(('ss', 'us', 'is')) else word for word in words]
 
 
 def chunk_text(text: str, size: int = 800, overlap: int = 120) -> list[str]:
@@ -88,8 +91,14 @@ def retrieve(passages: list[Passage], query: str, limit: int = 3,
         semantic_scores = [max(0.0, cosine(vectors[0], vector)) for vector in vectors[1:]]
     matches = []
     maximum = max(raw_scores) or 1
-    for passage, lexical, semantic in zip(passages, raw_scores, semantic_scores):
+    for passage, count, lexical, semantic in zip(passages, counts, raw_scores, semantic_scores):
         if lexical <= 0 and (not embedder or semantic < .5):
+            continue
+        # One incidental shared word should not answer a multi-topic question.
+        # This is a conservative lexical heuristic, not semantic verification.
+        overlap = len(terms.intersection(count))
+        enough_lexical_context = overlap / len(terms) >= .5 and (len(terms) < 3 or overlap >= 2)
+        if not enough_lexical_context and (not embedder or semantic < .8):
             continue
         score = .55 * lexical / maximum + .45 * semantic if embedder else lexical / (lexical + 1)
         matches.append(Match(passage, round(score, 6)))

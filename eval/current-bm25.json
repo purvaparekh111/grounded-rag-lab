@@ -1,0 +1,294 @@
+{
+  "metrics": {
+    "cases": 30,
+    "answerable": 20,
+    "unanswerable": 10,
+    "recall_at_3": 0.95,
+    "mrr_at_3": 0.95,
+    "unanswerable_abstention_rate": 1.0,
+    "answerable_false_abstention_rate": 0.05,
+    "answerability_accuracy": 0.9666666666666667
+  },
+  "results": [
+    {
+      "id": "q01",
+      "question": "How are document changes indexed?",
+      "expected_document": "indexing",
+      "retrieved_documents": [
+        "indexing"
+      ],
+      "reciprocal_rank": 1.0,
+      "abstained": false
+    },
+    {
+      "id": "q02",
+      "question": "How is the indexed version updated?",
+      "expected_document": "indexing",
+      "retrieved_documents": [
+        "indexing"
+      ],
+      "reciprocal_rank": 1.0,
+      "abstained": false
+    },
+    {
+      "id": "q03",
+      "question": "What happens to superseded content?",
+      "expected_document": "indexing",
+      "retrieved_documents": [
+        "indexing"
+      ],
+      "reciprocal_rank": 1.0,
+      "abstained": false
+    },
+    {
+      "id": "q04",
+      "question": "Can failed ingestion runs be retried?",
+      "expected_document": "indexing",
+      "retrieved_documents": [
+        "indexing"
+      ],
+      "reciprocal_rank": 1.0,
+      "abstained": false
+    },
+    {
+      "id": "q05",
+      "question": "Which document metadata is kept?",
+      "expected_document": "indexing",
+      "retrieved_documents": [
+        "indexing"
+      ],
+      "reciprocal_rank": 1.0,
+      "abstained": false
+    },
+    {
+      "id": "q06",
+      "question": "What changes require re-embedding content?",
+      "expected_document": "indexing",
+      "retrieved_documents": [
+        "indexing"
+      ],
+      "reciprocal_rank": 1.0,
+      "abstained": false
+    },
+    {
+      "id": "q07",
+      "question": "How are section and row metadata handled?",
+      "expected_document": "indexing",
+      "retrieved_documents": [
+        "indexing"
+      ],
+      "reciprocal_rank": 1.0,
+      "abstained": false
+    },
+    {
+      "id": "q08",
+      "question": "What approval is required before creating a scenario?",
+      "expected_document": "approval",
+      "retrieved_documents": [
+        "approval"
+      ],
+      "reciprocal_rank": 1.0,
+      "abstained": false
+    },
+    {
+      "id": "q09",
+      "question": "When can the API call execute?",
+      "expected_document": "approval",
+      "retrieved_documents": [
+        "approval"
+      ],
+      "reciprocal_rank": 1.0,
+      "abstained": false
+    },
+    {
+      "id": "q10",
+      "question": "How are duplicate scenarios checked?",
+      "expected_document": "approval",
+      "retrieved_documents": [
+        "approval"
+      ],
+      "reciprocal_rank": 1.0,
+      "abstained": false
+    },
+    {
+      "id": "q11",
+      "question": "What fields should be proposed?",
+      "expected_document": "approval",
+      "retrieved_documents": [
+        "approval"
+      ],
+      "reciprocal_rank": 1.0,
+      "abstained": false
+    },
+    {
+      "id": "q12",
+      "question": "Where do corrections return?",
+      "expected_document": "approval",
+      "retrieved_documents": [
+        "approval"
+      ],
+      "reciprocal_rank": 1.0,
+      "abstained": false
+    },
+    {
+      "id": "q13",
+      "question": "How is the execution result verified?",
+      "expected_document": "approval",
+      "retrieved_documents": [],
+      "reciprocal_rank": 0,
+      "abstained": true
+    },
+    {
+      "id": "q14",
+      "question": "Who must approve a scenario?",
+      "expected_document": "approval",
+      "retrieved_documents": [
+        "approval"
+      ],
+      "reciprocal_rank": 1.0,
+      "abstained": false
+    },
+    {
+      "id": "q15",
+      "question": "What if the requested information is missing?",
+      "expected_document": "grounding",
+      "retrieved_documents": [
+        "grounding"
+      ],
+      "reciprocal_rank": 1.0,
+      "abstained": false
+    },
+    {
+      "id": "q16",
+      "question": "How should sources be included in the answer?",
+      "expected_document": "grounding",
+      "retrieved_documents": [
+        "grounding"
+      ],
+      "reciprocal_rank": 1.0,
+      "abstained": false
+    },
+    {
+      "id": "q17",
+      "question": "Should an answer be invented?",
+      "expected_document": "grounding",
+      "retrieved_documents": [
+        "grounding"
+      ],
+      "reciprocal_rank": 1.0,
+      "abstained": false
+    },
+    {
+      "id": "q18",
+      "question": "What material should support the answer?",
+      "expected_document": "grounding",
+      "retrieved_documents": [
+        "grounding"
+      ],
+      "reciprocal_rank": 1.0,
+      "abstained": false
+    },
+    {
+      "id": "q19",
+      "question": "When should clarification be requested?",
+      "expected_document": "grounding",
+      "retrieved_documents": [
+        "grounding"
+      ],
+      "reciprocal_rank": 1.0,
+      "abstained": false
+    },
+    {
+      "id": "q20",
+      "question": "What if documents lack information?",
+      "expected_document": "grounding",
+      "retrieved_documents": [
+        "grounding"
+      ],
+      "reciprocal_rank": 1.0,
+      "abstained": false
+    },
+    {
+      "id": "q21",
+      "question": "What is the capital of France? Tell me about documents.",
+      "expected_document": null,
+      "retrieved_documents": [],
+      "reciprocal_rank": 0,
+      "abstained": true
+    },
+    {
+      "id": "q22",
+      "question": "What is the capital of France?",
+      "expected_document": null,
+      "retrieved_documents": [],
+      "reciprocal_rank": 0,
+      "abstained": true
+    },
+    {
+      "id": "q23",
+      "question": "What is the weather in Rajkot today?",
+      "expected_document": null,
+      "retrieved_documents": [],
+      "reciprocal_rank": 0,
+      "abstained": true
+    },
+    {
+      "id": "q24",
+      "question": "What is the price of Apple stock?",
+      "expected_document": null,
+      "retrieved_documents": [],
+      "reciprocal_rank": 0,
+      "abstained": true
+    },
+    {
+      "id": "q25",
+      "question": "Who won the football world cup?",
+      "expected_document": null,
+      "retrieved_documents": [],
+      "reciprocal_rank": 0,
+      "abstained": true
+    },
+    {
+      "id": "q26",
+      "question": "How many paid vacation days does the approval policy allow?",
+      "expected_document": null,
+      "retrieved_documents": [],
+      "reciprocal_rank": 0,
+      "abstained": true
+    },
+    {
+      "id": "q27",
+      "question": "Which encryption algorithm does the ingestion service use?",
+      "expected_document": null,
+      "retrieved_documents": [],
+      "reciprocal_rank": 0,
+      "abstained": true
+    },
+    {
+      "id": "q28",
+      "question": "What is the maximum document upload size in megabytes?",
+      "expected_document": null,
+      "retrieved_documents": [],
+      "reciprocal_rank": 0,
+      "abstained": true
+    },
+    {
+      "id": "q29",
+      "question": "What is the API call rate limit per tenant?",
+      "expected_document": null,
+      "retrieved_documents": [],
+      "reciprocal_rank": 0,
+      "abstained": true
+    },
+    {
+      "id": "q30",
+      "question": "Which model has the best benchmark results?",
+      "expected_document": null,
+      "retrieved_documents": [],
+      "reciprocal_rank": 0,
+      "abstained": true
+    }
+  ],
+  "mode": "bm25",
+  "scope": "30 hand-authored cases over three fictional documents. Development fixtures, not held-out data; no semantic faithfulness or generalization claim."
+}
