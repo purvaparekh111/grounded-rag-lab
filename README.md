@@ -1,22 +1,58 @@
-# Hi, I’m Purvaa Parekh
+# Grounded RAG Lab
 
-I’m an **AI Engineer at Xeo Software**, working on retrieval-augmented generation and LLM-driven business workflows.
+A Python and FastAPI project for document retrieval and source-grounded question answering.
 
-## What I work on
+## Features
 
-- Enterprise document ingestion, embeddings and version-aware indexing
-- Hybrid retrieval and source-linked answers
-- Reporting and scenario agents with validation, approval and correction loops
-- Python backends with FastAPI, SQL and business APIs
+- Document ingestion and text chunking
+- Local keyword retrieval using BM25
+- Answers with supporting source references
+- Browser interface for trying the workflow
+- Automated tests with GitHub Actions
+- Docker support
 
-## Toolkit
+The default retrieval mode runs locally without a paid model API.
 
-Python · SQL · JavaScript · FastAPI · PostgreSQL · pgvector · Qdrant · n8n · LangChain · React · Git
+## Run locally
 
-## Project lab
+Requires Python 3.11 or newer.
 
-**Grounded RAG Lab** is a standalone document Q&A demonstration with a runnable API, source references, document versioning and an interactive interface. It is designed to make retrieval behavior easy to inspect.
+```bash
+git clone https://github.com/purvaparekh111/grounded-rag-lab.git
+cd grounded-rag-lab
+python -m venv .venv
+```
 
-## Connect
+Activate the environment on Windows:
 
-[LinkedIn](https://www.linkedin.com/in/purvaparekh-342022350/) · [Email](mailto:Purva.parekh111@gmail.com)
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Install and start:
+
+```bash
+python -m pip install -e .
+python -m uvicorn app.main:app --reload
+```
+
+Open http://127.0.0.1:8000 in your browser.
+
+## Run tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+## Project structure
+
+- `app/` — application and retrieval code
+- `app/web/` — browser interface
+- `tests/` — automated tests
+- `.github/workflows/` — continuous integration
+
+## Author
+
+Purvaa Parekh
+
+[Portfolio](https://purvaa-parekh-portfolio.vercel.app/)
